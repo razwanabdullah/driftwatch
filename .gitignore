@@ -4,5 +4,5 @@
 # Python cache files
 __pycache__/
 
-# Output of each run (made fresh every time)
-results.txt
+# Output text files made fresh on every run
+results*.txt

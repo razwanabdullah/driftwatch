@@ -74,3 +74,10 @@ python fetch_river.py | Tee-Object results.txt
 - All three alerted together in 2003, 2010, 2017 and 2024.
 - Note: with the self-computed danger level, Jamuna catches 6 of 8 known floods (misses 1998, 2007). The official 63,400 m³/s level in `stream_river.py` caught 8 of 8, so official levels beat the rough rule when we have them.
 - Still to do in step 7: rainfall.
+
+**Step 7b: Rainfall lead time (20 Dec, 12:10 AM)**
+- New file `rain_river.py`: upstream 7-day rain (Open-Meteo archive, ERA5) vs river flow, seasons removed, shifted 0-30 days to find the best match.
+- Padma: river follows Patna (Bihar) rain by **6 days** (score 0.41 vs 0.22 same day), so real extra warning time.
+- Jamuna: 1 day after Guwahati (Assam) rain (0.42). Meghna: 2 days after Cherrapunji (0.46). Short lead times, because those rain spots are close.
+- Honest limits: one rain point is not a whole river basin; scores around 0.4 mean rain explains part of the river's surprises, not all. ERA5 averages ~25 km squares, so its Cherrapunji rain (4,697 mm/yr) is far below the real gauge.
+- Tested first on made-up data with a planted 9-day lag: found 9.
