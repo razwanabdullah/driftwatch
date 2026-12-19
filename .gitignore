@@ -1,0 +1,8 @@
+# Python virtual environment (each person makes their own)
+.venv/
+
+# Python cache files
+__pycache__/
+
+# Output of each run (made fresh every time)
+results.txt
