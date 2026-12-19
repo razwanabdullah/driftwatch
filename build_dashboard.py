@@ -168,6 +168,13 @@ page = f"""<!DOCTYPE html>
     gauges, and the model under-estimates some floods. This is a learning project,
     not an official warning. For real warnings, follow the Flood Forecasting and Warning Centre (FFWC).
   </p>
+  <p class="note">
+    <b>Data credits:</b> <a href="https://open-meteo.com/">Flood data by Open-Meteo.com</a>
+    (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+    Contains modified Copernicus Emergency Management Service information 2026 (GloFAS v4).
+    Danger level for the Jamuna at Bahadurabad: Bangladesh Flood Forecasting and Warning Centre (FFWC).
+    Code: <a href="https://github.com/razwanabdullah/driftwatch">github.com/razwanabdullah/driftwatch</a>.
+  </p>
 </main></body></html>"""
 
 import os

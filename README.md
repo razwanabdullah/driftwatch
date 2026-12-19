@@ -54,6 +54,32 @@ Tech: Python 3.14, pandas, matplotlib, River 0.27, the Open-Meteo Flood API (Glo
 - One rain point is not a whole river basin, and ERA5 smooths local rain (its Cherrapunji total is far below the real gauge).
 - **This is a learning project, not an official warning.** For real warnings, follow Bangladesh's Flood Forecasting and Warning Centre (FFWC).
 
+## Data sources and credits
+
+| Data | Provider | Licence |
+|---|---|---|
+| Daily river flow, 1997 to today, plus 30-day forecast (GloFAS v4) | [Open-Meteo Flood API](https://open-meteo.com/en/docs/flood-api), data from the [Copernicus Emergency Management Service](https://global-flood.emergency.copernicus.eu/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Daily rainfall (ERA5 reanalysis) | [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), data from the [Copernicus Climate Change Service](https://climate.copernicus.eu/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Danger level and flood years at Bahadurabad | FFWC gauge records as reported in published studies and news; every source is listed in [`flood_truth_sources.md`](flood_truth_sources.md) | cited, not redistributed |
+
+Required notices: [Weather and flood data by Open-Meteo.com](https://open-meteo.com/). Contains modified Copernicus Emergency Management Service information 2026. Contains modified Copernicus Climate Change Service information 2026. The changes: daily values were grouped into months, compared with rolling thresholds and turned into alerts and charts. Neither the European Commission nor ECMWF is responsible for any use of this information.
+
+## References
+
+- Montiel, J., Halford, M., Mastelini, S. M., et al. (2021). River: machine learning for streaming data in Python. *Journal of Machine Learning Research*, 22(110), 1-8.
+- Bifet, A., & Gavaldà, R. (2007). Learning from time-changing data with adaptive windowing (ADWIN). *Proceedings of the 2007 SIAM International Conference on Data Mining*, 443-448.
+- Harrigan, S., Zsoter, E., Alfieri, L., et al. (2020). GloFAS-ERA5 operational global river discharge reanalysis 1979-present. *Earth System Science Data*, 12, 2043-2060.
+- Hersbach, H., Bell, B., Berrisford, P., et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146, 1999-2049.
+- Zippenfenig, P. (2023). Open-Meteo.com Weather API. Zenodo. https://doi.org/10.5281/zenodo.7970649
+
+## How to cite
+
+If you use DriftWatch, please cite it using the details in [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button).
+
+## Licence
+
+Code: [MIT](LICENSE). The data keeps its own licence (CC BY 4.0, above).
+
 ## What I learned
 
 - Most of ML is data work: missing years, wrong grid squares and rate limits all showed up before any model did.

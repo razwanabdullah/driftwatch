@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "DriftWatch: a live flood-anomaly and drift detector for Bangladesh's rivers"
+type: software
+authors:
+  - family-names: Abdullah
+    given-names: Razwan
+repository-code: "https://github.com/razwanabdullah/driftwatch"
+url: "https://razwanabdullah.github.io/projects/driftwatch/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-20"
+keywords:
+  - stream learning
+  - concept drift
+  - anomaly detection
+  - flood
+  - Bangladesh
+  - GloFAS
+  - River
+references:
+  - type: article
+    title: "River: machine learning for streaming data in Python"
+    authors:
+      - family-names: Montiel
+        given-names: Jacob
+      - family-names: Halford
+        given-names: Max
+      - family-names: Mastelini
+        given-names: Saulo Martiello
+    journal: "Journal of Machine Learning Research"
+    volume: 22
+    issue: 110
+    year: 2021
+  - type: conference-paper
+    title: "Learning from time-changing data with adaptive windowing"
+    authors:
+      - family-names: Bifet
+        given-names: Albert
+      - family-names: Gavaldà
+        given-names: Ricard
+    collection-title: "Proceedings of the 2007 SIAM International Conference on Data Mining"
+    year: 2007
