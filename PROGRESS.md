@@ -53,3 +53,16 @@ python fetch_river.py | Tee-Object results.txt
 7. Add Padma, Meghna and NASA rainfall
 8. Dashboard (live demo)
 9. README and short product write-up
+
+**Step 5: Live detector with River (19 Dec, 11:55 PM)**
+- New file `stream_river.py`: reads one day at a time, decides using only past days, then learns (River `stats.Quantile(0.95)`, one per month, plus the 63,400 m³/s danger level).
+- Result: 144 unusual days, 44 events, **caught 8 of 8 floods**, 13 false-alarm years (8 of 21 alert years real = 38%).
+- Better than the step 3 batch rule (7/8, 15 false alarms). Likely reason: the batch rulebook used later big floods (2017-2024) to set a higher bar, which hid 2016. Only 8 floods, so treat this as a hint, not proof.
+- Run: `python stream_river.py | Tee-Object results_stream.txt`
+
+**Step 6: Drift detection (19 Dec, midnight)**
+- New file `drift_river.py`: removes seasons (each day vs its month's running average), then River's ADWIN drift detector watches for a lasting change in "normal".
+- Version 1 fed ADWIN daily values: 27 false drift alarms. Cause: river data has memory (autocorrelation), but ADWIN assumes independent values.
+- Version 2 feeds one average per month: **0 drift points** on the real Jamuna data. Tested first on made-up data (no change = 0 alarms; planted +60% jump = 1 alarm).
+- Cross-check: average yearly peak 79,697 m³/s (1997-2006) vs 83,225 m³/s (2016-2025), only +4%. So the Jamuna's "normal" has been fairly stable over 30 years at this point, and the step 5 detector does not need resetting.
+- Run: `python drift_river.py | Tee-Object results_drift.txt`
