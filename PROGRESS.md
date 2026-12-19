@@ -66,3 +66,11 @@ python fetch_river.py | Tee-Object results.txt
 - Version 2 feeds one average per month: **0 drift points** on the real Jamuna data. Tested first on made-up data (no change = 0 alarms; planted +60% jump = 1 alarm).
 - Cross-check: average yearly peak 79,697 m³/s (1997-2006) vs 83,225 m³/s (2016-2025), only +4%. So the Jamuna's "normal" has been fairly stable over 30 years at this point, and the step 5 detector does not need resetting.
 - Run: `python drift_river.py | Tee-Object results_drift.txt`
+
+**Step 7a: Three rivers (20 Dec, 12:05 AM)**
+- New file `multi_river.py`: the step 5 live detector as a reusable function, run on three rivers. Danger level for any river = median of the yearly peaks seen so far (about a "2-year flood"). Retries if the data service says "slow down".
+- First run: Padma 0 m³/s and Meghna 2 m³/s, so the points were next to the river in the model grid. `find_river_cell.py` searched nearby squares; Padma moved to (23.92, 89.23) and Meghna to (23.90, 90.83). Jamuna point kept as is.
+- Results: Jamuna 18 events in 12 years; Padma (typical 4,092 m³/s) 24 events in 15 years; Meghna (typical 3,310 m³/s) 20 events in 9 years.
+- All three alerted together in 2003, 2010, 2017 and 2024.
+- Note: with the self-computed danger level, Jamuna catches 6 of 8 known floods (misses 1998, 2007). The official 63,400 m³/s level in `stream_river.py` caught 8 of 8, so official levels beat the rough rule when we have them.
+- Still to do in step 7: rainfall.
