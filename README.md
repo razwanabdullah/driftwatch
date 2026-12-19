@@ -1,8 +1,12 @@
 # DriftWatch
 
-**A live flood-anomaly and drift detector for Bangladesh's three big rivers (Jamuna, Padma, Meghna), built with stream learning in Python.**
+> **Rain falls in Bihar. Six days later, the Padma rises in Bangladesh.**
 
-It reads 30 years of river flow one day at a time, flags days that are unusual for their season *and* dangerous, checks whether "normal" itself is drifting, measures how much warning upstream rain gives, and publishes a daily status page with a 30-day forecast.
+**DriftWatch** is a machine learning flood detector for Bangladesh's three great rivers: the Jamuna, the Padma and the Meghna. It reads 30 years of river flow one day at a time, **never seeing tomorrow**, and still caught all 8 major Jamuna floods since 1997.
+
+The Jamuna rises every monsoon, so high water alone means nothing. The hard part is telling *normal-high* from *dangerous-high* today, without knowing what comes next. DriftWatch does that with stream learning ([River](https://riverml.xyz)), checks whether "normal" itself is drifting (ADWIN), measures how many days of warning upstream rain gives, and publishes a daily status page with a 30-day forecast.
+
+**[Live dashboard](https://razwanabdullah.github.io/projects/driftwatch-dashboard/)** · **[Project write-up](https://razwanabdullah.github.io/projects/driftwatch/)**
 
 ![Jamuna dashboard chart: last year of flow, the 30-day forecast, the monthly "unusual" line and the danger level](docs/dashboard_jamuna.png)
 
